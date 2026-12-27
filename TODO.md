@@ -11,12 +11,10 @@ under `src/phon_query_to_csv/` as of commit `0c1b449`.
 
 ## 1. Data safety (fix first)
 
-- [ ] Make the "Proceed? (y/n)" prompt actually stop the run. The answer is
-      discarded at `main.py:128`, so answering "n" still runs the pipeline.
+- [x] Stop the run unless the user confirms at the "Proceed? (y/n)" prompt.
 - [ ] Change the `overwrite` default in `main.py:57` to `False`, or ask before
       deleting. With `overwrite=True`, `gen_csv.py:65-68` removes an existing
-      `Compiled/` folder with no confirmation. Combined with the item above,
-      there is currently no way to back out once the script starts.
+      `Compiled/` folder without a separate confirmation.
 - [ ] Move the hardcoded data path out of `main.py:64` (currently a lab share
       path under a lab member's folder). Take `directory`, `query` and `flavor`
       as command-line arguments or from a small config file that is not

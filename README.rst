@@ -39,13 +39,13 @@ Usage
    - ``flavor``: one of the presets listed below
 
 2. Run ``main.py``. It asks whether to blank repeated labels in the pivot
-   table, prints the parameters, and then prompts for the pivot table options.
+   table and prints the parameters. Enter ``y`` or ``yes`` at the "Proceed?"
+   prompt to start processing. Any other response cancels the run.
 
 3. Output is written to a ``Compiled/`` folder inside ``directory``.
 
-Warning: ``overwrite`` defaults to ``True`` in ``main.py``, which deletes any
-existing ``Compiled/`` folder in the data directory without asking. The
-"Proceed? (y/n)" prompt does not currently stop the run (see Known issues).
+With the default ``overwrite=True`` in ``main.py``, confirming the run deletes
+any existing ``Compiled/`` folder in the data directory.
 
 Expected input
 --------------
@@ -151,8 +151,6 @@ these are unconfirmed until tested.
 
 Likely bugs:
 
-- Proceed prompt: the "Proceed? (y/n)" answer in ``main.py`` is ignored, so
-  "n" still runs, and with ``overwrite=True`` that deletes ``Compiled/``.
 - Flavor chain: in ``main.py``, ``tx`` is an ``if`` and ``tx blind`` starts a
   second ``if``/``elif`` chain. It works for the listed flavors, but a
   mistyped flavor falls through to an undefined-variable error.
