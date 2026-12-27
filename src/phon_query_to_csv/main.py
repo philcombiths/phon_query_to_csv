@@ -125,7 +125,9 @@ if __name__ == "__main__":
     print("Current parameters are:\n-----------------------")
     print(f"directory: {directory}\nquery: {query}\nflavor: {flavor}\ntarget: {target}\nactual: {actual}\noverwrite:{overwrite}\nblank_repeated_labels: {blank_repeated_labels}")
     print("\n**********************************\n")
-    input("Proceed? (y/n): ")
+    if input("Proceed? (y/n): ").strip().lower() not in ("y", "yes"):
+        print("Cancelled.")
+        raise SystemExit(0)
     
     # Execute function
     output = phon_query_to_csv(
